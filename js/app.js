@@ -36,8 +36,35 @@
   }
 
   function saveState() {
+    const raw = JSON.stringify(state);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, raw);
+    } catch (_) {}
+    if (tg && tg.CloudStorage && typeof tg.CloudStorage.setItem === 'function') {
+      try {
+        tg.CloudStorage.setItem(STORAGE_KEY, raw);
+      } catch (_) {}
+    }
+  }
+
+  // Подтягиваем прогресс из облака Telegram (если ученик зашёл с другого устройства или очистил кэш)
+  if (tg && tg.CloudStorage && typeof tg.CloudStorage.getItem === 'function') {
+    try {
+      tg.CloudStorage.getItem(STORAGE_KEY, (err, cloudRaw) => {
+        if (!err && cloudRaw) {
+          try {
+            const cloudState = JSON.parse(cloudRaw);
+            const hasLocal = Object.keys(state.answers || {}).length > 0;
+            if (!hasLocal && cloudState && cloudState.answers) {
+              state = cloudState;
+              if (studentInput && !studentInput.value && state.studentName) {
+                studentInput.value = state.studentName;
+              }
+              renderAll();
+            }
+          } catch (_) {}
+        }
+      });
     } catch (_) {}
   }
 
@@ -170,12 +197,13 @@
     }
 
     if (modeToggleBtn) {
+      const canSwitchMode = cfg.allowModeSwitch === true || params.get('tutor') === '1';
+      modeToggleBtn.classList.toggle('hidden', !canSwitchMode);
       modeToggleBtn.textContent = currentMode === 'exam' ? 'Режим: ДЗ (решения скрыты)' : 'Режим: Тренировка';
-      modeToggleBtn.className = `px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition ${
-        currentMode === 'exam'
-          ? 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'
-          : 'bg-[var(--card)] text-[var(--foreground)]'
-      }`;
+      modeToggleBtn.classList.toggle('bg-[var(--secondary)]', currentMode === 'exam');
+      modeToggleBtn.classList.toggle('text-[var(--secondary-foreground)]', currentMode === 'exam');
+      modeToggleBtn.classList.toggle('bg-[var(--card)]', currentMode !== 'exam');
+      modeToggleBtn.classList.toggle('text-[var(--foreground)]', currentMode !== 'exam');
     }
 
     if (checkAllBtn) {
