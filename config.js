@@ -5,7 +5,7 @@ window.EGE_CONFIG = {
 
   // URL веб-приложения Google Apps Script (см. backend/google-apps-script.js)
   // Если оставить пустым, результаты можно скопировать или отправить в Telegram вручную
-  webhookUrl: '',
+  webhookUrl: 'https://script.google.com/macros/s/AKfycbytjok-2iU3uKHJoAlbdesxuFS5rVflNdjaewzX2Q8nXaxkgNNrTwFcu3T9EVgqFWeT/exec',
 
   // Ваш Telegram @username (без @) для кнопки «Отправить результат в ЛС»
   // (работает даже без бэкенда и Google Таблицы)
