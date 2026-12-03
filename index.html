@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ЕГЭ Профиль · Интерактивный тренажёр (Задания 1–12)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --background: #fdf2f8;
+      --card: #ffffff;
+      --border: #fbcfe8;
+      --foreground: #500724;
+      --muted-foreground: #9d174d;
+      --primary: #db2777;
+      --primary-foreground: #ffffff;
+      --secondary: #fce7f3;
+      --secondary-foreground: #831843;
+      --chart-1: #db2777;
+      --chart-2: #9333ea;
+      --success: #16a34a;
+      --error: #dc2626;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .max-w-5xl { max-width: 1024px; margin: 0 auto; }
+    .space-y-5 > * + * { margin-top: 20px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--background\)\] { background: var(--background); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); }
+    .bg-\[var\(--secondary\)\] { background: var(--secondary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
+    .border { border: 1px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-lg { border-radius: 8px; }
+    .rounded-md { border-radius: 6px; }
+    .p-5 { padding: 20px; }
+    .p-4 { padding: 16px; }
+    .p-3 { padding: 12px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .pt-1 { padding-top: 4px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .ml-1 { margin-left: 4px; }
+    .w-36 { width: 144px; }
+    .w-48 { width: 192px; }
+    .w-full { width: 100%; }
+    .max-w-\[380px\] { max-width: 380px; }
+    .h-auto { height: auto; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .shrink-0 { flex-shrink: 0; }
+    .gap-5 { gap: 20px; }
+    .gap-4 { gap: 16px; }
+    .gap-3 { gap: 12px; }
+    .gap-2 { gap: 8px; }
+    .text-xl { font-size: 20px; }
+    .text-base { font-size: 16px; }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 12px; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .cursor-pointer { cursor: pointer; }
+    .select-none { user-select: none; }
+    .hidden { display: none; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-65 { opacity: 0.65; }
+    .transition { transition: all 0.15s ease; }
+    button:hover { opacity: 0.9; }
+    input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+    @media (min-width: 768px) {
+      body { padding: 20px; }
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:w-auto { width: auto; }
+    }
+    .svg-grid line.grid-minor { stroke: var(--border); stroke-width: 0.8; }
+    .svg-grid line.axis { stroke: var(--foreground); stroke-width: 1.6; }
+    .svg-grid text.axis-label { fill: var(--foreground); font-size: 12px; font-style: italic; font-weight: 600; }
+    .svg-grid text.tick-label { fill: var(--muted-foreground); font-size: 10.5px; }
+    .curve-main { fill: none; stroke: var(--chart-1); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .curve-tangent { fill: none; stroke: var(--chart-2); stroke-width: 2; }
+    .curve-dashed { fill: none; stroke: var(--muted-foreground); stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .area-fill { fill: var(--chart-1); fill-opacity: 0.22; stroke: none; }
+    .pt-dot { fill: var(--chart-2); stroke: var(--card); stroke-width: 1.5; }
+    .pt-main { fill: var(--chart-1); stroke: var(--card); stroke-width: 1.5; }
+    .geom-shape { fill: var(--chart-1); fill-opacity: 0.1; stroke: var(--chart-1); stroke-width: 2.2; stroke-linejoin: round; }
+    .geom-aux { fill: none; stroke: var(--chart-2); stroke-width: 1.8; stroke-dasharray: 5 3; }
+    .geom-text { fill: var(--foreground); font-size: 12px; font-weight: 600; }
+    .geom-sub { fill: var(--muted-foreground); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="max-w-5xl mx-auto space-y-5">
+    <!-- Top Bar: Student & Mode -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="studentNameInput" class="text-xs font-semibold text-[var(--muted-foreground)]">Ученик:</label>
+        <input id="studentNameInput" type="text" placeholder="Имя и фамилия..." class="w-48 px-3 py-1.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="modeToggleBtn" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer"></button>
+        <button id="resetTaskBtn" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">Сбросить ответы</button>
+      </div>
+    </section>
+
+    <!-- ЕГЭ Task Switcher (№1 - №12) -->
+    <nav id="taskSwitcher" class="flex flex-wrap gap-2"></nav>
+
+    <!-- Main Task Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <h1 id="taskTitle" class="text-xl font-bold tracking-tight">ЕГЭ Профиль · Задание 8</h1>
+        <p id="taskDesc" class="text-sm text-[var(--muted-foreground)] mt-1"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+          Верно: <span id="score" class="font-bold text-[var(--primary)]">0</span> / <span id="totalCount">0</span>
+        </div>
+        <button id="checkAllBtn" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">
+          Проверить все
+        </button>
+        <button id="finishBtn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium cursor-pointer">
+          Завершить и отправить
+        </button>
+      </div>
+    </header>
+
+    <!-- Report Box (shown after Finish) -->
+    <section id="reportBox" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <h2 id="reportSummary" class="text-base font-bold text-[var(--foreground)]"></h2>
+        <span id="webhookStatus" class="text-xs font-medium text-[var(--muted-foreground)]"></span>
+      </div>
+      <p id="reportDetails" class="text-sm text-[var(--muted-foreground)]"></p>
+      <div class="flex flex-wrap gap-2">
+        <button id="copyReportBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">Скопировать отчёт</button>
+        <button id="sendTgBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Отправить учителю в Telegram</button>
+      </div>
+    </section>
+
+    <!-- Topic Filters inside current task -->
+    <nav class="flex flex-wrap gap-2" id="filters"></nav>
+
+    <!-- Tasks Container -->
+    <main id="tasks" class="space-y-4"></main>
+  </div>
+
+  <!-- Config & Helpers -->
+  <script src="config.js"></script>
+  <script src="js/svg-helpers.js"></script>
+  <script src="data/tasks-catalog.js"></script>
+
+  <!-- Tasks Data (Задания 1–12) -->
+  <script src="data/task-01.js"></script>
+  <script src="data/task-02.js"></script>
+  <script src="data/task-03.js"></script>
+  <script src="data/task-04.js"></script>
+  <script src="data/task-05.js"></script>
+  <script src="data/task-06.js"></script>
+  <script src="data/task-07.js"></script>
+  <script src="data/task-08.js"></script>
+  <script src="data/task-09.js"></script>
+  <script src="data/task-10.js"></script>
+  <script src="data/task-11.js"></script>
+  <script src="data/task-12.js"></script>
+
+  <!-- Core App -->
+  <script src="js/app.js"></script>
+</body>
+</html>
