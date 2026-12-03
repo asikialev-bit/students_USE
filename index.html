@@ -5,176 +5,614 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ЕГЭ Профиль · Интерактивный тренажёр (Задания 1–12)</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --background: #faf5ff;
-      --card: #ffffff;
-      --border: #e9d5ff;
-      --foreground: #2e1065;
-      --muted-foreground: #6b21a8;
-      --primary: #7c3aed;
-      --primary-foreground: #ffffff;
-      --secondary: #f3e8ff;
-      --secondary-foreground: #581c87;
+      --bg-canvas: #f6f5fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #efedf8;
+      --border: #e2ddf3;
+      --border-strong: #c8bde9;
+      --fg-primary: #181326;
+      --fg-muted: #645b7c;
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+      --accent-fg: #ffffff;
       --chart-1: #7c3aed;
       --chart-2: #db2777;
       --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.14);
       --error: #dc2626;
+      --error-soft: rgba(220, 38, 38, 0.13);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.15);
+      --shadow-card: 0 1px 2px rgba(24, 19, 38, 0.04), 0 6px 20px rgba(24, 19, 38, 0.04);
+      --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #110f1a;
+      --bg-card: #1a1728;
+      --bg-subtle: #242038;
+      --border: #2e2946;
+      --border-strong: #463e6b;
+      --fg-primary: #f4f2fc;
+      --fg-muted: #a69ec4;
+      --accent: #8b5cf6;
+      --accent-soft: rgba(139, 92, 246, 0.2);
+      --accent-fg: #ffffff;
+      --chart-1: #a78bfa;
+      --chart-2: #f472b6;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.18);
+      --error: #f87171;
+      --error-soft: rgba(248, 113, 113, 0.18);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.18);
+      --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
+    ::selection { background: var(--accent-soft); color: var(--fg-primary); }
+
     body {
       margin: 0;
-      padding: 16px;
-      background: var(--background);
-      color: var(--foreground);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      padding: 12px 12px 84px;
+      background: var(--bg-canvas);
+      color: var(--fg-primary);
+      font-family: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s var(--ease-ui), color 0.2s var(--ease-ui);
     }
-    .max-w-5xl { max-width: 1024px; margin: 0 auto; }
-    .space-y-5 > * + * { margin-top: 20px; }
-    .space-y-4 > * + * { margin-top: 16px; }
-    .space-y-3 > * + * { margin-top: 12px; }
-    .bg-\[var\(--card\)\] { background: var(--card); }
-    .bg-\[var\(--background\)\] { background: var(--background); }
-    .bg-\[var\(--primary\)\] { background: var(--primary); }
-    .bg-\[var\(--secondary\)\] { background: var(--secondary); }
-    .text-\[var\(--foreground\)\] { color: var(--foreground); }
-    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
-    .text-\[var\(--primary\)\] { color: var(--primary); }
-    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
-    .text-\[var\(--secondary-foreground\)\] { color: var(--secondary-foreground); }
-    .border { border: 1px solid var(--border); }
-    .border-\[var\(--border\)\] { border-color: var(--border); }
-    .rounded-xl { border-radius: 12px; }
-    .rounded-lg { border-radius: 8px; }
-    .rounded-md { border-radius: 6px; }
-    .p-5 { padding: 20px; }
-    .p-4 { padding: 16px; }
-    .p-3 { padding: 12px; }
-    .px-4 { padding-left: 16px; padding-right: 16px; }
-    .px-3 { padding-left: 12px; padding-right: 12px; }
-    .px-2 { padding-left: 8px; padding-right: 8px; }
-    .py-2 { padding-top: 8px; padding-bottom: 8px; }
-    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
-    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
-    .pt-1 { padding-top: 4px; }
-    .mt-1 { margin-top: 4px; }
-    .mt-2 { margin-top: 8px; }
-    .ml-1 { margin-left: 4px; }
-    .w-36 { width: 144px; }
-    .w-48 { width: 192px; }
-    .w-full { width: 100%; }
-    .max-w-\[380px\] { max-width: 380px; }
-    .h-auto { height: auto; }
-    .flex { display: flex; }
-    .flex-col { flex-direction: column; }
-    .flex-wrap { flex-wrap: wrap; }
-    .flex-1 { flex: 1 1 0%; }
-    .items-center { align-items: center; }
-    .items-start { align-items: flex-start; }
-    .justify-between { justify-content: space-between; }
-    .justify-center { justify-content: center; }
-    .shrink-0 { flex-shrink: 0; }
-    .gap-5 { gap: 20px; }
-    .gap-4 { gap: 16px; }
-    .gap-3 { gap: 12px; }
-    .gap-2 { gap: 8px; }
-    .text-xl { font-size: 20px; }
-    .text-base { font-size: 16px; }
-    .text-sm { font-size: 14px; }
-    .text-xs { font-size: 12px; }
-    .font-bold { font-weight: 700; }
-    .font-semibold { font-weight: 600; }
-    .font-medium { font-weight: 500; }
-    .leading-relaxed { line-height: 1.625; }
-    .tracking-tight { letter-spacing: -0.02em; }
-    .cursor-pointer { cursor: pointer; }
-    .select-none { user-select: none; }
-    .hidden { display: none; }
-    .opacity-80 { opacity: 0.8; }
-    .opacity-65 { opacity: 0.65; }
-    .transition { transition: all 0.15s ease; }
-    button:hover { opacity: 0.9; }
-    input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
     @media (min-width: 768px) {
-      body { padding: 20px; }
-      .md\:flex-row { flex-direction: row; }
-      .md\:items-center { align-items: center; }
-      .md\:justify-between { justify-content: space-between; }
-      .md\:w-auto { width: auto; }
+      body { padding: 20px 24px 64px; }
+    }
+
+    .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; }
+    .container { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Top utility strip */
+    .top-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .student-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px; }
+    .student-label { font-size: 12px; font-weight: 600; color: var(--fg-muted); white-space: nowrap; }
+    .input-field {
+      padding: 7px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--fg-primary);
+      transition: border-color 0.15s var(--ease-ui), box-shadow 0.15s var(--ease-ui);
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .student-input { width: 100%; max-width: 220px; }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s var(--ease-ui), background-color 0.15s var(--ease-ui), border-color 0.15s var(--ease-ui), opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
+      .btn-primary:hover { opacity: 0.92; background: var(--accent); border-color: var(--accent); }
+      .btn-soft:hover { background: var(--accent-soft); border-color: var(--accent); }
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--fg-muted);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-icon { padding: 7px 10px; }
+
+    /* Horizontal 1-row Task Switcher (№1 - №12) */
+    .task-rail-wrap { position: relative; }
+    .task-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .task-rail::-webkit-scrollbar { display: none; }
+    .task-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-ui);
+    }
+    .task-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+    .task-pill .pill-count {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    /* Section Header + Progress */
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .section-top {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .section-top { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .section-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .section-desc { margin: 3px 0 0; font-size: 13px; color: var(--fg-muted); }
+
+    .section-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .score-chip {
+      padding: 6px 11px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .score-chip .mono { color: var(--accent); font-weight: 700; }
+
+    /* Segmented Progress Bar */
+    .progress-track {
+      display: flex;
+      gap: 4px;
+      width: 100%;
+      height: 7px;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 100%;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .progress-seg-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.25s var(--ease-ui);
+    }
+
+    /* Navigation Bar for 100 tasks: Chunks (1-10, 11-20...) + View Mode + Map */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chunk-rail {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      flex: 1;
+      min-width: 200px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chunk-rail::-webkit-scrollbar { display: none; }
+    .chunk-btn {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: "IBM Plex Mono", monospace;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-ui);
+    }
+    .chunk-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chunk-btn.done {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .nav-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Topic filter pills */
+    .filter-rail { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-muted);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s var(--ease-ui);
+    }
+    .filter-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-fg);
+      font-weight: 600;
+    }
+
+    /* Task Cards */
+    .tasks-list { display: flex; flex-direction: column; gap: 12px; }
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s var(--ease-ui);
+    }
+    .task-card.is-correct { border-color: var(--success); }
+    .task-card.is-wrong { border-color: var(--error); }
+
+    .task-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    @media (min-width: 768px) {
+      .task-layout { flex-direction: row; }
+    }
+    .task-body { flex: 1; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .task-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .task-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge-num {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: "IBM Plex Mono", monospace;
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .badge-topic {
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      background: var(--bg-subtle);
+      color: var(--fg-muted);
+    }
+    .flag-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .flag-btn.flagged {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .task-text { margin: 0; font-size: 14.5px; line-height: 1.6; max-width: 68ch; }
+    .task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 2px; }
+    .ans-input { width: 148px; font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+    .status-msg { font-size: 12.5px; font-weight: 600; }
+
+    .sol-box {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--fg-muted);
+    }
+    .sol-box strong { color: var(--fg-primary); }
+
+    .task-graphic {
+      flex-shrink: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+    @media (min-width: 768px) {
+      .task-graphic { width: auto; }
+    }
+
+    /* Focus Mode Bottom Bar */
+    .focus-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Report Banner */
+    .report-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .report-title { margin: 0; font-size: 16px; font-weight: 700; }
+    .report-sub { margin: 0; font-size: 13px; color: var(--fg-muted); }
+
+    /* Question Map Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 20, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 18px; }
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 6px;
+    }
+    .map-cell {
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--fg-primary);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-cell.answered { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .map-cell.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .map-cell.wrong { background: var(--error-soft); border-color: var(--error); color: var(--error); }
+    .map-cell.current { outline: 2px solid var(--fg-primary); outline-offset: 1px; }
+    .map-cell.flagged::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--fg-muted); }
+    .legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+    /* SVG Styles */
+    .svg-grid {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      user-select: none;
     }
     .svg-grid line.grid-minor { stroke: var(--border); stroke-width: 0.8; }
-    .svg-grid line.axis { stroke: var(--foreground); stroke-width: 1.6; }
-    .svg-grid text.axis-label { fill: var(--foreground); font-size: 12px; font-style: italic; font-weight: 600; }
-    .svg-grid text.tick-label { fill: var(--muted-foreground); font-size: 10.5px; }
+    .svg-grid line.axis { stroke: var(--fg-primary); stroke-width: 1.6; }
+    .svg-grid text.axis-label { fill: var(--fg-primary); font-size: 12px; font-style: italic; font-weight: 600; }
+    .svg-grid text.tick-label { fill: var(--fg-muted); font-size: 10.5px; }
     .curve-main { fill: none; stroke: var(--chart-1); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
     .curve-tangent { fill: none; stroke: var(--chart-2); stroke-width: 2; }
-    .curve-dashed { fill: none; stroke: var(--muted-foreground); stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .curve-dashed { fill: none; stroke: var(--fg-muted); stroke-width: 1.4; stroke-dasharray: 4 3; }
     .area-fill { fill: var(--chart-1); fill-opacity: 0.22; stroke: none; }
-    .pt-dot { fill: var(--chart-2); stroke: var(--card); stroke-width: 1.5; }
-    .pt-main { fill: var(--chart-1); stroke: var(--card); stroke-width: 1.5; }
-    .geom-shape { fill: var(--chart-1); fill-opacity: 0.1; stroke: var(--chart-1); stroke-width: 2.2; stroke-linejoin: round; }
+    .pt-dot { fill: var(--chart-2); stroke: var(--bg-card); stroke-width: 1.5; }
+    .pt-main { fill: var(--chart-1); stroke: var(--bg-card); stroke-width: 1.5; }
+    .geom-shape { fill: var(--chart-1); fill-opacity: 0.12; stroke: var(--chart-1); stroke-width: 2.2; stroke-linejoin: round; }
     .geom-aux { fill: none; stroke: var(--chart-2); stroke-width: 1.8; stroke-dasharray: 5 3; }
-    .geom-text { fill: var(--foreground); font-size: 12px; font-weight: 600; }
-    .geom-sub { fill: var(--muted-foreground); font-size: 11px; }
+    .geom-text { fill: var(--fg-primary); font-size: 12px; font-weight: 600; }
+    .geom-sub { fill: var(--fg-muted); font-size: 11px; }
+
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="max-w-5xl mx-auto space-y-5">
-    <!-- Top Bar: Student & Mode -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <label for="studentNameInput" class="text-xs font-semibold text-[var(--muted-foreground)]">Ученик:</label>
-        <input id="studentNameInput" type="text" placeholder="Имя и фамилия..." class="w-48 px-3 py-1.5 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+  <div class="container">
+    <!-- Top Bar -->
+    <section class="top-strip">
+      <div class="student-wrap">
+        <label for="studentNameInput" class="student-label">Ученик:</label>
+        <input id="studentNameInput" type="text" placeholder="Имя и фамилия..." class="input-field student-input" />
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="modeToggleBtn" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer"></button>
-        <button id="resetTaskBtn" class="px-3 py-2 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] cursor-pointer">Сбросить ответы</button>
+      <div class="top-actions">
+        <button id="modeToggleBtn" class="btn btn-sm"></button>
+        <button id="themeToggleBtn" class="btn btn-sm btn-icon" title="Сменить тему">◐</button>
+        <button id="resetTaskBtn" class="btn btn-sm btn-ghost">Сбросить</button>
       </div>
     </section>
 
-    <!-- ЕГЭ Task Switcher (№1 - №12) -->
-    <nav id="taskSwitcher" class="flex flex-wrap gap-2"></nav>
+    <!-- 1-Row Horizontal Task Switcher (№1 - №12) -->
+    <div class="task-rail-wrap">
+      <nav id="taskSwitcher" class="task-rail"></nav>
+    </div>
 
-    <!-- Main Task Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <h1 id="taskTitle" class="text-xl font-bold tracking-tight">ЕГЭ Профиль · Задание 8</h1>
-        <p id="taskDesc" class="text-sm text-[var(--muted-foreground)] mt-1"></p>
-      </div>
-      <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <div class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
-          Верно: <span id="score" class="font-bold text-[var(--primary)]">0</span> / <span id="totalCount">0</span>
+    <!-- Section Header + Segmented Progress -->
+    <header class="section-card">
+      <div class="section-top">
+        <div>
+          <h1 id="taskTitle" class="section-title">ЕГЭ Профиль · Задание 1</h1>
+          <p id="taskDesc" class="section-desc"></p>
         </div>
-        <button id="checkAllBtn" class="px-3 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">
-          Проверить все
-        </button>
-        <button id="finishBtn" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium cursor-pointer">
-          Завершить и отправить
-        </button>
+        <div class="section-controls">
+          <div class="score-chip">
+            Верно: <span id="score" class="mono">0</span> / <span id="totalCount" class="mono">0</span>
+          </div>
+          <button id="checkAllBtn" class="btn btn-soft btn-sm">Проверить блок</button>
+          <button id="finishBtn" class="btn btn-primary">Завершить и отправить</button>
+        </div>
       </div>
+      <div id="progressTrack" class="progress-track"></div>
     </header>
 
     <!-- Report Box (shown after Finish) -->
-    <section id="reportBox" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-        <h2 id="reportSummary" class="text-base font-bold text-[var(--foreground)]"></h2>
-        <span id="webhookStatus" class="text-xs font-medium text-[var(--muted-foreground)]"></span>
+    <section id="reportBox" class="report-card hidden">
+      <div class="report-top">
+        <h2 id="reportSummary" class="report-title"></h2>
+        <span id="webhookStatus" class="text-xs" style="color: var(--fg-muted);"></span>
       </div>
-      <p id="reportDetails" class="text-sm text-[var(--muted-foreground)]"></p>
-      <div class="flex flex-wrap gap-2">
-        <button id="copyReportBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">Скопировать отчёт</button>
-        <button id="sendTgBtn" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Отправить учителю в Telegram</button>
+      <p id="reportDetails" class="report-sub"></p>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button id="onlyErrorsBtn" class="btn btn-soft btn-sm hidden">Показать только ошибки</button>
+        <button id="copyReportBtn" class="btn btn-sm">Скопировать отчёт</button>
+        <button id="sendTgBtn" class="btn btn-primary btn-sm hidden">Отправить в Telegram</button>
+      </div>
+    </section>
+
+    <!-- Scalable Navigation for 100 Tasks: Chunks (1-10, 11-20...) + View Mode + Map -->
+    <section class="nav-bar">
+      <div id="chunkRail" class="chunk-rail"></div>
+      <div class="nav-tools">
+        <button id="viewModeBtn" class="btn btn-sm">Вид: По 10</button>
+        <button id="openMapBtn" class="btn btn-soft btn-sm">Карта задач</button>
       </div>
     </section>
 
     <!-- Topic Filters inside current task -->
-    <nav class="flex flex-wrap gap-2" id="filters"></nav>
+    <nav class="filter-rail" id="filters"></nav>
 
     <!-- Tasks Container -->
-    <main id="tasks" class="space-y-4"></main>
+    <main id="tasks" class="tasks-list"></main>
+
+    <!-- Focus Mode Prev/Next Bar -->
+    <div id="focusNav" class="focus-nav hidden">
+      <button id="prevTaskBtn" class="btn btn-sm">← Предыдущая</button>
+      <span id="focusCounter" class="mono" style="font-size:12.5px; font-weight:600; color:var(--fg-muted);">1 / 10</span>
+      <button id="nextTaskBtn" class="btn btn-primary btn-sm">Следующая →</button>
+    </div>
+  </div>
+
+  <!-- Question Map Bottom Sheet / Modal -->
+  <div id="mapModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:15px;">Карта задач раздела</strong>
+        <button id="closeMapBtn" class="btn btn-sm btn-ghost">Закрыть</button>
+      </div>
+      <div id="mapFilters" class="filter-rail"></div>
+      <div class="legend">
+        <span><span class="legend-dot" style="background:var(--bg-subtle); border:1px solid var(--border);"></span>Пусто</span>
+        <span><span class="legend-dot" style="background:var(--accent-soft); border:1px solid var(--accent);"></span>Есть ответ</span>
+        <span><span class="legend-dot" style="background:var(--warn);"></span>Флажок</span>
+        <span><span class="legend-dot" style="background:var(--success);"></span>Верно</span>
+        <span><span class="legend-dot" style="background:var(--error);"></span>Ошибка</span>
+      </div>
+      <div id="mapGrid" class="map-grid"></div>
+    </div>
   </div>
 
   <!-- Config & Helpers -->
